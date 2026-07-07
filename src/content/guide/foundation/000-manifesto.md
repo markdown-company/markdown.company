@@ -14,7 +14,7 @@ draft: false
 tothePoint: true
 ---
 
-> _**TL;DR:** This blog is about becoming AI-native, prompt-native, vendor-independent. No lock-in. No product to sell. Not about the hype of latest tools. Just keeping things simple, lean, efficient. Compatible with any AI tool.
+> _**TL;DR:** This blog is about becoming AI-native, prompt-native, vendor-independent. No lock-in. No product to sell. Not about the hype of latest tools. Just keeping things simple, lean, efficient. Compatible with any AI tool._
 
 ## Why going AI-native?
 
