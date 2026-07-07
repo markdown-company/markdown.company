@@ -1,0 +1,40 @@
+---
+import { render } from 'astro:content';
+import BlogPostLayout from '@/layouts/BlogPostLayout.astro';
+import { getPublishedPosts } from '@/lib/blog';
+import { categoryLabel, entrySlug } from '@/lib/site';
+import { getAllTaxonomyItems, itemTags, relatedItems } from '@/lib/taxonomy';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({
+    params: { slug: entrySlug(post) },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const url = `/articles/${entrySlug(post)}`;
+const canonicalPath = post.data.canonicalURL ?? url;
+const tags = itemTags(post.data);
+const allItems = await getAllTaxonomyItems();
+const related = relatedItems(allItems, url, tags, categoryLabel(post.data.category));
+---
+<BlogPostLayout
+  title={post.data.title}
+  description={post.data.description}
+  date={post.data.date}
+  updatedDate={post.data.updatedDate}
+  category={categoryLabel(post.data.category)}
+  coverImage={post.data.coverImage}
+  coverAlt={post.data.coverAlt}
+  canonicalPath={canonicalPath}
+  tags={tags}
+  authorName={post.data.author}
+  noindex={post.data.noindex}
+  relatedItems={related}
+  tothePoint={post.data.tothePoint}
+>
+  <Content />
+</BlogPostLayout>

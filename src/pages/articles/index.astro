@@ -1,0 +1,26 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BlogList from '@/components/BlogList';
+import { getSerializedBlogPosts, getBlogCategories } from '@/lib/blog';
+
+const [posts, categories] = await Promise.all([getSerializedBlogPosts(), getBlogCategories()]);
+---
+<BaseLayout
+  title="AI-Native Company Articles"
+  description="Articles on AI-native companies, AI migration, knowledge management, LLM wikis, Markdown CRM, and replacing SaaS bloat with owned data."
+  canonicalPath="/articles"
+  keywords={['ai-native company', 'AI migration', 'knowledge management', 'LLM wiki', 'Markdown CRM', 'data sovereignty']}
+>
+  <section class="shell py-12 sm:py-16">
+    <div class="max-w-4xl">
+      <p class="eyebrow">Articles</p>
+      <h1 class="mt-4 font-display text-5xl tracking-tight sm:text-6xl">Articles for operators building AI-native companies.</h1>
+      <p class="mt-5 text-lg leading-8 text-stone">
+        Tactical writing on AI migration, knowledge bases, LLM wikis, CRMs, and owned company data.
+      </p>
+    </div>
+    <div class="panel mt-10 p-6 sm:p-8">
+      <BlogList posts={posts} categories={categories} client:load />
+    </div>
+  </section>
+</BaseLayout>

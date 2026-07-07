@@ -1,0 +1,26 @@
+---
+import { siteConfig } from '@/lib/site';
+const year = new Date().getFullYear();
+---
+<footer class="mt-24 border-t border-border py-12 bg-background">
+  <div class="shell flex flex-col gap-8 text-xs font-bold uppercase tracking-widest text-stone md:flex-row md:items-start md:justify-between">
+    <div class="space-y-2">
+      <img src="/home_page/logo.png" alt="" class="h-6 w-auto inline-block align-middle mr-2" />
+      <span class="text-foreground text-sm font-bold tracking-widest uppercase align-middle">Markdown.company</span>
+      <p class="max-w-md font-medium text-sm normal-case tracking-normal">Blueprints and consulting for AI-native, plain-text operations.</p>
+    </div>
+      <div class="flex flex-col gap-3 md:items-end">
+        <div class="flex items-center gap-6">
+          <a class="hover:text-primary transition-colors" href="/guide/ai-native-company-manifesto">blueprints</a>
+          <a class="hover:text-primary transition-colors" href="/articles">articles</a>
+          <a class="hover:text-primary transition-colors" href="/contact">contact</a>
+          <a class="hover:text-primary transition-colors" href={siteConfig.linkedinUrl} target="_blank" rel="noreferrer">linkedin</a>
+        </div>
+        <a href={`mailto:${siteConfig.contactEmail}`} class="text-xs hover:text-primary transition-colors">{siteConfig.contactEmail}</a>
+        <div class="text-[11px] opacity-40 flex items-center gap-1">
+          <span>© {year} // This site is Markdown. </span>
+          <a href={siteConfig.githubUrl} target="_blank" rel="noreferrer" class="hover:text-primary transition-colors underline">See for yourself.</a>
+        </div>
+      </div>
+  </div>
+</footer>

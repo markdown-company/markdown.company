@@ -1,0 +1,143 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import FeedbackWidget from '@/components/FeedbackWidget';
+import GuideSidebar from '@/components/GuideSidebar.astro';
+import GuideSidebarMobile from '@/components/GuideSidebarMobile';
+import RelatedPosts from '@/components/RelatedPosts.astro';
+import type { GuideNavItem, GuideNavSection } from '@/lib/guide';
+import { absoluteUrl, openGraphImagePath, siteConfig, founderName } from '@/lib/site';
+import { taxonomySlug } from '@/lib/taxonomy';
+
+interface Props {
+  title: string;
+  description?: string;
+  date?: Date;
+  updatedDate?: Date;
+  tags?: string[];
+  canonicalPath: string;
+  currentSlug: string;
+  nav: GuideNavSection[];
+  current?: GuideNavItem;
+  previous?: GuideNavItem;
+  next?: GuideNavItem;
+  noindex?: boolean;
+  authorName?: string;
+  relatedItems?: Array<{ title: string; url: string; description: string; contentType: string }>;
+  tothePoint?: boolean;
+}
+
+const {
+  title,
+  description,
+  date,
+  updatedDate,
+  tags = [],
+  canonicalPath,
+  currentSlug,
+  nav,
+  current,
+  previous,
+  next,
+  noindex = false,
+  authorName = founderName,
+  relatedItems = [],
+  tothePoint = true,
+} = Astro.props;
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: title,
+  description: description ?? title,
+  datePublished: date?.toISOString(),
+  dateModified: (updatedDate ?? date)?.toISOString(),
+  author: { '@type': 'Person', name: authorName, url: siteConfig.linkedinUrl },
+  publisher: {
+    '@type': 'Organization',
+    name: siteConfig.title,
+    url: siteConfig.url,
+    logo: { '@type': 'ImageObject', url: absoluteUrl('/home_page/logo.png') },
+  },
+  mainEntityOfPage: { '@type': 'WebPage', '@id': absoluteUrl(canonicalPath) },
+  image: absoluteUrl(openGraphImagePath(canonicalPath)),
+  keywords: tags.join(', '),
+  articleSection: current?.sectionLabel,
+  proficiencyLevel: 'Beginner',
+};
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Blueprints', item: absoluteUrl('/guide') },
+    ...(current ? [{ '@type': 'ListItem', position: 2, name: current.sectionLabel }] : []),
+    { '@type': 'ListItem', position: current ? 3 : 2, name: title, item: absoluteUrl(canonicalPath) },
+  ],
+};
+---
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath={canonicalPath}
+  imageAlt={title}
+  keywords={tags.length ? tags : [title, 'guide', 'markdown company']}
+  type="article"
+  tags={tags}
+  noindex={noindex}
+  jsonLd={[articleLd, breadcrumbLd]}
+>
+  <div class="shell py-10 sm:py-14">
+    <div class="mb-6 max-w-4xl">
+      <Breadcrumbs items={[{ href: '/', label: 'Home' }, { href: '/guide/ai-native-company-manifesto', label: 'Blueprints' }, ...(current ? [{ label: current.sectionLabel }] : []), { label: title }]} />
+      <h1 class="mt-4 font-display text-4xl tracking-tight sm:text-5xl">{title}</h1>
+      {description && <p class="mt-4 text-lg leading-8 text-stone">{description}</p>}
+      {tags.length > 0 && (
+        <div class="mt-5 flex flex-wrap gap-2">
+          {tags.map((tag) => (
+            <a href={`/tags/${taxonomySlug(tag)}`} class="rounded-full border border-border/80 bg-background/80 px-3 py-1 text-xs text-stone hover:border-primary/50 hover:text-primary">{tag}</a>
+          ))}
+        </div>
+      )}
+    </div>
+    <GuideSidebarMobile nav={nav} currentSlug={currentSlug} client:load />
+    <div class="mt-6 flex gap-10">
+      <GuideSidebar nav={nav} currentSlug={currentSlug} />
+      <div class="min-w-0 flex-1">
+        <article class="prose prose-brand panel max-w-none p-6 sm:p-10">
+          {tothePoint && (
+            <div class="mb-10 border-b border-border/60 pb-8 italic text-stone">
+              An article ToThePoint. No extras. Just what you need to know.
+            </div>
+          )}
+          <slot />
+        </article>
+        <FeedbackWidget 
+          pageUrl={`/guide/${currentSlug}`} 
+          contactEmail={siteConfig.contactEmail} 
+          client:visible 
+        />
+        <div class="mt-6 grid gap-4 md:grid-cols-2">
+          {previous ? (
+            <a href={`/guide/${previous.slug}`} class="panel group p-5 transition hover:-translate-y-1 hover:border-primary/25 hover:shadow-card">
+              <p class="text-xs uppercase tracking-[0.22em] text-stone">Prev — {previous.sectionLabel}</p>
+              <p class="mt-2 flex items-start gap-3 font-display text-2xl leading-tight">
+                <span class="text-stone transition group-hover:-translate-x-1">←</span>
+                <span>{previous.title}</span>
+              </p>
+            </a>
+          ) : <div></div>}
+          {next && (
+            <a href={`/guide/${next.slug}`} class="panel group p-5 text-left transition hover:-translate-y-1 hover:border-primary/25 hover:shadow-card">
+              <p class="text-xs uppercase tracking-[0.22em] text-stone">Next — {next.sectionLabel}</p>
+              <p class="mt-2 flex items-start justify-between gap-3 font-display text-2xl leading-tight">
+                <span>{next.title}</span>
+                <span class="text-stone transition group-hover:translate-x-1">→</span>
+              </p>
+            </a>
+          )}
+        </div>
+        <RelatedPosts items={relatedItems} />
+      </div>
+    </div>
+  </div>
+</BaseLayout>

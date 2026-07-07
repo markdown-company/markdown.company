@@ -1,0 +1,91 @@
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+@import '@fontsource/inter/800.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 7%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 7%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 212 100% 48%;
+    --accent-foreground: 0 0% 100%;
+    --primary: 212 100% 48%;
+    --primary-foreground: 0 0% 100%;
+    --ring: 212 100% 48%;
+    --sand: 0 0% 100%;
+    --ember: 212 100% 48%;
+    --pine: 0 0% 0%;
+    --ink: 0 0% 7%;
+    --stone-l: 40%;
+    --stone: 0 0% var(--stone-l);
+    --stone-dark: 0 0% 30%;
+    --border: 0 0% calc(var(--stone-l) + 35%);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background-image:
+      linear-gradient(to right, hsl(0 0% 0% / 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(0 0% 0% / 0.07) 1px, transparent 1px);
+    background-size: 64px 64px;
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background: hsl(var(--accent) / 0.2);
+    color: hsl(var(--foreground));
+  }
+
+  a {
+    @apply transition-all;
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-8xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .panel {
+    @apply rounded-sm border border-border bg-card transition-all;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-none border-l-2 border-primary bg-muted px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-stone;
+  }
+
+  .button-primary {
+    @apply inline-flex items-center justify-center rounded-none bg-primary px-6 py-2.5 text-xs font-bold uppercase tracking-widest text-background transition-all hover:bg-foreground;
+  }
+
+  .button-secondary {
+    @apply inline-flex items-center justify-center rounded-none border border-foreground bg-transparent px-6 py-2.5 text-xs font-bold uppercase tracking-widest text-foreground transition-all hover:bg-foreground hover:text-background;
+  }
+
+  .link-underline {
+    @apply relative inline-flex after:absolute after:-bottom-0.5 after:left-0 after:h-[1px] after:w-full after:origin-left after:scale-x-0 after:bg-primary after:transition-transform hover:after:scale-x-100;
+  }
+
+  .skip-link {
+    @apply fixed left-4 top-4 z-50 -translate-y-24 bg-foreground px-4 py-2 text-sm font-bold text-background transition-transform focus:translate-y-0;
+  }
+}

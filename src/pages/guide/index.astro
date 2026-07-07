@@ -1,0 +1,24 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getGuideNav } from '@/lib/guide';
+
+const nav = await getGuideNav();
+const first = nav[0]?.items[0];
+---
+<BaseLayout
+  title="Guides"
+  description="Step-by-step guidance for moving operations into Markdown."
+  canonicalPath={first ? `/guide/${first.slug}` : '/guide'}
+  noindex
+>
+  <section class="shell py-16">
+    <div class="panel p-8">
+      <h1 class="font-display text-4xl">Guides moved.</h1>
+      {first && (
+        <p class="mt-4 text-stone">
+          Start with <a class="link-underline text-foreground" href={`/guide/${first.slug}`}>{first.title}</a>.
+        </p>
+      )}
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,244 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import LibraryBrowser from '@/components/LibraryBrowser';
+import GradientCard from '@/components/GradientCard.astro';
+import { getSerializedBlogPosts } from '@/lib/blog';
+import { flattenGuideNav, getGuideNav } from '@/lib/guide';
+import { categoryLabel, siteConfig, founderName, absoluteUrl } from '@/lib/site';
+
+const [serializedPosts, guideNav] = await Promise.all([
+  getSerializedBlogPosts(),
+  getGuideNav(),
+]);
+const shortDateFormatter = new Intl.DateTimeFormat('en', {
+  year: 'numeric',
+  month: 'short',
+  day: 'numeric',
+});
+const guideItems = flattenGuideNav(guideNav);
+const guideArchiveItems = guideItems.map((item) => ({
+  slug: item.slug,
+  url: `/guide/${item.slug}`,
+  title: item.entry.data.title,
+  description: item.entry.data.description ?? item.title,
+  date: item.entry.data.date?.toISOString(),
+  dateLabel: item.entry.data.date ? shortDateFormatter.format(item.entry.data.date) : undefined,
+  category: categoryLabel(item.entry.data.category ?? 'guide'),
+  tags: item.entry.data.tags,
+  contentType: 'Guide' as const,
+  featured: item.entry.data.featured ?? false,
+}));
+const articleItems = serializedPosts.map((post) => ({
+  ...post,
+  contentType: 'Article' as const,
+  featured: false,
+}));
+const libraryItems = [...guideArchiveItems, ...articleItems];
+const libraryCategories = Array.from(new Set(libraryItems.map((item) => item.category))).sort();
+const playbooksCount = guideArchiveItems.length;
+const useCasesCount = guideArchiveItems.filter((i) => i.category.toLowerCase() === 'use case').length;
+const articlesCount = articleItems.length;
+const emailHref = siteConfig.contactEmail ? `mailto:${siteConfig.contactEmail}` : '';
+const logoUrl = absoluteUrl('/home_page/logo.png');
+const ogImageUrl = absoluteUrl(siteConfig.ogImage);
+const organizationLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: siteConfig.title,
+  url: siteConfig.url,
+  description: siteConfig.description,
+  logo: logoUrl,
+  image: ogImageUrl,
+  email: siteConfig.contactEmail,
+  founder: {
+    '@type': 'Person',
+    name: founderName,
+    url: siteConfig.linkedinUrl,
+    jobTitle: 'Founder',
+    worksFor: { '@type': 'Organization', name: siteConfig.title },
+  },
+  sameAs: [siteConfig.linkedinUrl, siteConfig.githubUrl],
+  contactPoint: [{
+    '@type': 'ContactPoint',
+    contactType: 'customer support',
+    email: siteConfig.contactEmail,
+    url: absoluteUrl('/contact'),
+  }],
+};
+const websiteLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: siteConfig.title,
+  url: siteConfig.url,
+  description: siteConfig.description,
+  publisher: { '@type': 'Organization', name: siteConfig.title, url: siteConfig.url },
+};
+const jsonLd = [organizationLd, websiteLd];
+---
+<BaseLayout
+  title="AI-Native Company Guides"
+  description="Step-by-step guides for building an AI-native, AI-first company: AI migration, knowledge management, LLM wikis, Markdown CRM, and sovereign company data."
+  canonicalPath="/"
+  keywords={['ai-native company', 'ai-first company', 'ai-powered company', 'AI sovereign', 'AI migration', 'knowledge management', 'LLM wiki', 'AI knowledge base', 'markdown company', 'markdown crm', 'SaaS migration', 'data sovereignty']}
+  jsonLd={jsonLd}
+>
+  <section class="shell pt-12 sm:pt-20">
+    <div class="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
+      <div class="animate-rise">
+        <p class="eyebrow text-primary">For technical & non-technical people</p>
+        <h1 class="mt-5 max-w-5xl font-display text-5xl tracking-tight text-foreground sm:text-7xl">
+          Go AI-native. No vendor lock-in.
+        </h1>
+        <p class="mt-6 max-w-3xl text-lg leading-8 text-stone sm:text-xl">
+          The blueprint for building a <strong>Prompt-Native</strong>, vendor-independent operation. No SaaS bloat. No hidden lock-in. Just plain text. This isn't a pitch for services — it's the operational standard for <strong>lean teams and high-output freelancers</strong>.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/guide/ai-native-company-manifesto" class="button-primary">Get a free blueprint</a>
+          <a href="#journey" class="button-secondary">See the Architectures</a>
+        </div>
+      </div>
+      <GradientCard>
+        <p class="text-xs font-semibold uppercase tracking-[0.24em] text-primary">The Core Thesis</p>
+        <ul class="mt-5 space-y-4 text-sm leading-7 text-foreground sm:text-base">
+          <li><strong>Data Sovereignty.</strong> Stop renting your business to VC-backed startups. You own the files; you own the future.</li>
+          <li><strong>Prompt-Native.</strong> Markdown is the native language of intelligence. SOPs, wikis, and logs are immediately queryable.</li>
+          <li><strong>Zero-Friction.</strong> No "loading" screens, no seat-based pricing. Just files that work as fast as you do.</li>
+        </ul>
+      </GradientCard>
+    </div>
+  </section>
+
+  <section class="shell mt-12 sm:mt-20 py-12 sm:py-16">
+    <div class="grid gap-6 md:grid-cols-3">
+      <div class="panel p-6">
+        <h3 class="text-lg font-bold text-foreground">For AI Strategists</h3>
+        <p class="mt-2 text-sm text-stone leading-relaxed">
+          The best LLM agents need clean input. Plain text is the native format AI was built on. Stop wiring together integrations — just give it better files.
+        </p>
+      </div>
+      <div class="panel p-6">
+        <h3 class="text-lg font-bold text-foreground">For Founders</h3>
+        <p class="mt-2 text-sm text-stone leading-relaxed">
+          Build a lean, agile company that isn't hostage to seat-based pricing or vendor-locked data. Plain text operations accelerate growth — no vendor approval needed to scale.
+        </p>
+      </div>
+      <div class="panel p-6">
+        <h3 class="text-lg font-bold text-foreground">For Ops Managers</h3>
+        <p class="mt-2 text-sm text-stone leading-relaxed">
+          Convert messy Notion blocks into clean, structured Markdown files. Your SOPs should be a single source of truth, not a scavenger hunt.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="journey" class="shell mt-16 sm:mt-24">
+    <div class="mb-12 text-center">
+      <p class="eyebrow text-primary">The Blueprint</p>
+      <h2 class="mt-4 font-display text-4xl sm:text-5xl">The Journey to Plain Text.</h2>
+      <p class="mt-4 mx-auto max-w-3xl text-lg text-stone">
+        A step-by-step roadmap for moving your operations from messy SaaS silos to clean, AI-ready Markdown.
+      </p>
+    </div>
+    
+    <div class="grid gap-6 md:grid-cols-3">
+      {guideNav.map((section, idx) => (
+        <div class="panel p-8 relative overflow-hidden flex flex-col h-full hover:border-primary/40 transition-colors cursor-pointer" onclick={`window.location.href='/guide/${section.items[0].slug}'`}>
+          <div class="pointer-events-none absolute -left-10 -top-10 h-40 w-40 rounded-full bg-accent/20 blur-2xl"></div>
+          <div class="mb-6 flex items-center justify-between">
+            <span class="text-4xl font-display text-primary/20">0{idx + 1}</span>
+            <span class="text-xs font-bold uppercase tracking-widest text-stone">Step {idx + 1}</span>
+          </div>
+          <h3 class="text-2xl font-display mb-4">{section.label}</h3>
+          <ul class="space-y-3 mb-8 flex-grow">
+            {section.items.slice(0, 3).map((item) => (
+              <li>
+                <a href={`/guide/${item.slug}`} onclick="event.stopPropagation()" class="text-stone hover:text-primary transition-colors flex items-center gap-2 group">
+                  <span class="h-1 w-1 rounded-full bg-primary/40 group-hover:scale-150 transition-transform"></span>
+                  {item.title}
+                </a>
+              </li>
+            ))}
+            {section.items.length > 3 && (
+              <li class="text-xs text-stone/60 pl-3 italic">And more...</li>
+            )}
+          </ul>
+          <a href={`/guide/${section.items[0].slug}`} onclick="event.stopPropagation()" class="text-sm font-bold uppercase tracking-widest text-primary hover:text-primary/80 flex items-center gap-2 mt-auto">
+            Explore Section 
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="shell mt-20 sm:mt-24">
+    <div class="panel overflow-hidden bg-card">
+      <div class="relative border-b border-border px-6 py-8 sm:px-8 lg:px-10">
+        <div class="pointer-events-none absolute inset-y-0 right-0 hidden w-1/2 bg-[linear-gradient(to_right,transparent,hsl(var(--primary)/0.05))] lg:block"></div>
+        <div class="relative grid gap-8 lg:grid-cols-[1fr_0.9fr] lg:items-end">
+          <div>
+            <p class="eyebrow text-primary">Markdown in Action</p>
+            <h2 class="mt-4 max-w-4xl font-display text-4xl tracking-tight sm:text-5xl">
+              Real systems. Built from plain text.
+            </h2>
+            <p class="mt-5 max-w-3xl text-base leading-8 text-stone sm:text-lg">
+              Practical architectures for operations running on owned files: CRM, slide decks, PDFs, agents, migrations, and the boring glue that makes AI useful.
+            </p>
+          </div>
+          <div class="grid grid-cols-3 border border-border bg-background/80 text-center">
+            <div class="border-r border-border p-4">
+              <p class="font-display text-3xl text-foreground">{playbooksCount}</p>
+              <p class="mt-1 text-[10px] font-bold uppercase tracking-[0.2em] text-stone">Playbooks</p>
+            </div>
+            <div class="border-r border-border p-4">
+              <p class="font-display text-3xl text-foreground">{useCasesCount}</p>
+              <p class="mt-1 text-[10px] font-bold uppercase tracking-[0.2em] text-stone">Use cases</p>
+            </div>
+            <div class="p-4">
+              <p class="font-display text-3xl text-foreground">{articlesCount}</p>
+              <p class="mt-1 text-[10px] font-bold uppercase tracking-[0.2em] text-stone">Articles</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-8 lg:p-10">
+        <LibraryBrowser items={libraryItems} categories={libraryCategories} client:load />
+      </div>
+    </div>
+  </section>
+
+  <section class="shell mt-20 pb-16 sm:mt-24">
+    <div class="panel relative overflow-hidden grid gap-8 px-6 py-10 sm:px-12 sm:py-16 lg:grid-cols-[1.1fr_0.9fr] border-primary/30 bg-transparent">
+      <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,hsl(var(--primary)/0.12),transparent_45%,hsl(var(--primary)/0.08))]"></div>
+      <div class="relative">
+        <p class="eyebrow text-primary">Systems Audit</p>
+        <h2 class="mt-4 font-display text-4xl leading-tight">Is your company ready for AI?</h2>
+        <p class="mt-6 max-w-3xl text-lg leading-8 text-stone">
+          I provide a free <strong>Operational Audit</strong> to build an AI-native company. No SaaS bloat, no fluff—just a blueprint for ownership.
+        </p>
+        <p class="mt-4 text-stone">
+          I build in public and share new workflows for the transition. <a href={siteConfig.linkedinUrl} target="_blank" rel="noreferrer" class="underline decoration-primary/40 hover:decoration-primary transition-colors">Follow me!</a>
+        </p>
+      </div>
+      <div class="relative space-y-4 flex flex-col justify-center">
+        <a href="mailto:hello@markdown.company" class="panel flex items-center justify-between p-6 transition hover:-translate-y-1 hover:border-primary/50 group bg-background/50">
+          <div>
+            <p class="text-xs uppercase tracking-[0.22em] text-stone group-hover:text-primary transition-colors">Email</p>
+            <p class="mt-2 text-xl font-semibold text-foreground">Request an Audit</p>
+          </div>
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 text-primary/40 group-hover:text-primary transition-colors"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        </a>
+        {emailHref && (
+          <a href={emailHref} class="panel flex items-center justify-between p-6 transition hover:-translate-y-1 hover:border-primary/50 group bg-background/50">
+            <div>
+              <p class="text-xs uppercase tracking-[0.22em] text-stone group-hover:text-primary transition-colors">Email</p>
+              <p class="mt-2 text-xl font-semibold text-foreground">Discuss a Project</p>
+            </div>
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 text-primary/40 group-hover:text-primary transition-colors"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+          </a>
+        )}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

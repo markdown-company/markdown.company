@@ -1,0 +1,27 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getAllTags } from '@/lib/taxonomy';
+
+const tags = await getAllTags();
+---
+<BaseLayout
+  title="Topics"
+  description="Browse Markdown.company topics covering AI-native companies, AI migration, knowledge management, LLM wikis, Markdown CRM, and data sovereignty."
+  canonicalPath="/tags"
+  keywords={['ai-native company', 'AI migration', 'knowledge management', 'LLM wiki', 'Markdown CRM', 'data sovereignty']}
+>
+  <section class="shell py-12 sm:py-16">
+    <div class="max-w-4xl">
+      <p class="eyebrow">Topics</p>
+      <h1 class="mt-4 font-display text-5xl tracking-tight">Browse by tag.</h1>
+      <p class="mt-4 text-lg leading-8 text-stone">Find guides and articles by the AI migration, knowledge management, or company-data problem you are solving.</p>
+    </div>
+    <div class="mt-10 flex flex-wrap gap-3">
+      {tags.map((tag) => (
+        <a href={`/tags/${tag.slug}`} class="border border-border bg-card px-4 py-2 text-sm font-semibold text-stone hover:border-primary/50 hover:text-primary">
+          {tag.label}
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

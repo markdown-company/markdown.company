@@ -1,0 +1,60 @@
+- label: Foundation
+  items:
+    - slug: ai-native-company-manifesto
+      title: The Markdown.company Manifesto
+
+- label: "If You Start Fresh"
+  items:
+    - slug: amperebrain-ai-native-from-day-one-case-study
+      title: "Case Study - AmpereBrain: AI-Native From Day One"
+    - slug: start-ai-native-new-company
+      title: "Start an AI-Native Company"
+
+- label: "If You Need to Migrate"
+  items:
+    - slug: stepup-horse-ai-native-migration-case-study
+      title: "Case Study - StepUp Horse: Migration"
+    - slug: convince-team-ai-native-migration
+      title: "Convince Your Team to Go AI-Native"
+    - slug: ai-readable-architecture-before-migration
+      title: "Design an AI-Readable Folder Architecture Before You Migrate"
+
+- label: "General Setup"
+  items:
+    - slug: git-vs-google-drive-nextcloud
+      title: "Git vs Google Drive for Company Files"
+    - slug: ai-agent-tools-opencode-anythingllm-hermes
+      title: "Run Your AI Agents: OpenCode vs. AnythingLLM vs. Hermes"
+    - slug: agents-md-template-ai-agents
+      title: "AGENTS.md: The Briefing Note Your AI Agent Needs"
+
+- label: "Migration Steps"
+  items:
+    - slug: migration-plan-template-walkthrough
+      title: "Migration Plan Template Walkthrough"
+    - slug: convert-office-to-markdown
+      title: "Convert DOCX, XLS, and PPTX to Markdown"
+    - slug: ai-native-migration-guardrails
+      title: "Hash-Based Validation: Prove Your Migration Is Complete"
+    - slug: migration-14-step-process
+      title: "14-Step AI-Native Migration Process"
+
+- label: Skills
+  items:
+    - slug: train-team-ai-native-system
+      title: "Train Your Team for an AI-Native System"
+    - slug: markdown-essentials-ai-native-teams
+      title: "Markdown Essentials for AI-Native Teams"
+    - slug: git-essentials-for-companies
+      title: "Git for Non-Developers: Company File Version Control"
+
+- label: Tooling
+  items:
+    - slug: markdown-to-pdf-pandoc-tex
+      title: "Kill Word: Markdown to PDF with Pandoc and TeX"
+    - slug: markdown-slide-decks-marp
+      title: "Markdown Slide Decks with Marp"
+    - slug: remotion-social-posts-from-markdown
+      title: "Generate Branded Social Posts with Remotion in Minutes"
+    - slug: markdown-crm
+      title: "Markdown CRM: Your CRM Should Be a Folder"

@@ -1,0 +1,38 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BlogList from '@/components/BlogList';
+import { absoluteUrl, siteConfig } from '@/lib/site';
+import { getAllTags, getAllTaxonomyItems, taxonomySlug } from '@/lib/taxonomy';
+
+export async function getStaticPaths() {
+  const tags = await getAllTags();
+  return tags.map((tag) => ({ params: { tag: tag.slug }, props: { tag } }));
+}
+
+const { tag } = Astro.props;
+const allItems = await getAllTaxonomyItems();
+const items = allItems.filter((item) => item.tags.some((value) => taxonomySlug(value) === tag.slug));
+const categories = Array.from(new Set(items.map((item) => item.category))).sort();
+const canonicalPath = `/tags/${tag.slug}`;
+const description = `Guides and articles about ${tag.label}: AI-native company systems, AI migration, knowledge management, LLM wikis, and owned company data.`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: `${tag.label} articles and guides`,
+  description,
+  url: absoluteUrl(canonicalPath),
+  isPartOf: { '@type': 'WebSite', name: siteConfig.title, url: siteConfig.url },
+};
+---
+<BaseLayout title={`${tag.label} Guides and Articles`} description={description} canonicalPath={canonicalPath} keywords={[tag.label, 'ai-native company', 'AI migration', 'knowledge management', 'LLM wiki']} jsonLd={jsonLd}>
+  <section class="shell py-12 sm:py-16">
+    <div class="max-w-4xl">
+      <p class="eyebrow">Tag</p>
+      <h1 class="mt-4 font-display text-5xl tracking-tight">{tag.label}</h1>
+      <p class="mt-4 text-lg leading-8 text-stone">Guides and articles connected to {tag.label}, AI migration, and owned company data.</p>
+    </div>
+    <div class="mt-10">
+      <BlogList posts={items.map((item) => ({ ...item, date: item.date?.toISOString(), tags: item.tags }))} categories={categories} label="Browse resources" client:load />
+    </div>
+  </section>
+</BaseLayout>

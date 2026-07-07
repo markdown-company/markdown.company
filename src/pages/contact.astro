@@ -1,0 +1,61 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { siteConfig } from '@/lib/site';
+---
+
+<BaseLayout
+  title="Contact"
+  description="Get in touch with Markdown.company — email us at hello@markdown.company or charles@markdown.company."
+>
+  <div class="shell py-12 sm:py-16">
+    <div class="mx-auto max-w-3xl">
+      <div class="panel p-8 sm:p-10">
+        <p class="eyebrow mb-2">Contact</p>
+        <h1 class="font-display text-3xl tracking-tight text-foreground sm:text-4xl">
+          Let's talk.
+        </h1>
+        <p class="mt-4 text-lg leading-8 text-stone">
+          Whether you're looking for a systems audit, a custom migration plan, or just want to 
+          discuss how plain-text operations could work for your team — send a message.
+        </p>
+
+        <div class="mt-10 space-y-6">
+          <a
+            href="mailto:hello@markdown.company"
+            class="panel flex items-center justify-between p-6 transition hover:-translate-y-0.5 hover:border-primary/50 group bg-background/50"
+          >
+            <div>
+              <p class="text-xs uppercase tracking-[0.22em] text-stone group-hover:text-primary transition-colors">
+                General Inquiries
+              </p>
+              <p class="mt-1 text-xl font-semibold text-foreground">hello@markdown.company</p>
+            </div>
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary/40 group-hover:text-primary transition-colors shrink-0"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          </a>
+
+          <div class="panel bg-background/50">
+            <div class="p-6 pb-3">
+              <p class="text-xs uppercase tracking-[0.22em] text-stone">
+                Charles Gayot — Founder
+              </p>
+            </div>
+            <div class="divide-y divide-border border-t border-border">
+              <a href="mailto:charles@markdown.company" class="flex items-center justify-between p-6 transition hover:bg-muted/50 group">
+                <p class="text-xl font-semibold text-foreground">charles@markdown.company</p>
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary/40 group-hover:text-primary transition-colors shrink-0"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </a>
+              <a href={siteConfig.linkedinUrl} target="_blank" rel="noreferrer" class="flex items-center justify-between p-6 transition hover:bg-muted/50 group">
+                <p class="text-xl font-semibold text-foreground">Message on LinkedIn</p>
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary/40 group-hover:text-primary transition-colors shrink-0"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <p class="mt-8 text-sm text-stone border-t border-border pt-6">
+          Expect a reply within 24 hours. No chatbots, no ticket systems — just a direct conversation.
+        </p>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

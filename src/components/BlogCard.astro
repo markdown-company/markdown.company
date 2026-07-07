@@ -1,0 +1,25 @@
+---
+import type { BlogListItem } from '@/lib/blog';
+import { taxonomySlug } from '@/lib/taxonomy';
+
+interface Props {
+  post: BlogListItem;
+}
+
+const { post } = Astro.props;
+---
+<article class="panel h-full overflow-hidden p-5 transition duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-ink">
+    <div class="flex items-center justify-between gap-4 text-xs uppercase tracking-[0.22em] text-stone">
+    <span>{post.category}</span>
+    <time datetime={post.date}>{post.dateLabel}</time>
+  </div>
+  <h3 class="mt-4 font-display text-2xl text-foreground">
+    <a href={post.url} class="link-underline">{post.title}</a>
+  </h3>
+  <p class="mt-3 text-sm leading-7 text-stone">{post.description}</p>
+  <div class="mt-5 flex flex-wrap gap-2">
+    {post.tags.slice(0, 3).map((keyword) => (
+      <a href={`/tags/${taxonomySlug(keyword)}`} class="rounded-full border border-border/80 bg-background/80 px-3 py-1 text-xs text-stone hover:border-primary/50 hover:text-primary">{keyword}</a>
+    ))}
+  </div>
+</article>

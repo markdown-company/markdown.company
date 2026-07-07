@@ -1,0 +1,44 @@
+---
+import { render } from 'astro:content';
+import GuideLayout from '@/layouts/GuideLayout.astro';
+import { getAllGuides, getGuideContext } from '@/lib/guide';
+import { categoryLabel, entrySlug } from '@/lib/site';
+import { getAllTaxonomyItems, itemTags, relatedItems } from '@/lib/taxonomy';
+
+export async function getStaticPaths() {
+  const guides = await getAllGuides();
+  return guides.map((guide) => ({
+    params: { slug: entrySlug(guide) },
+    props: { guide },
+  }));
+}
+
+const { guide } = Astro.props;
+const currentSlug = entrySlug(guide);
+const [{ Content }, context] = await Promise.all([render(guide), getGuideContext(currentSlug)]);
+const url = `/guide/${currentSlug}`;
+const canonicalPath = guide.data.canonicalURL ?? url;
+const tags = itemTags(guide.data);
+const category = categoryLabel(guide.data.category ?? context.current?.sectionLabel ?? 'guide');
+const allItems = await getAllTaxonomyItems();
+const related = relatedItems(allItems, url, tags, category);
+---
+<GuideLayout
+  title={guide.data.title}
+  description={guide.data.description}
+  date={guide.data.date}
+  updatedDate={guide.data.updatedDate}
+  tags={tags}
+  canonicalPath={canonicalPath}
+  currentSlug={currentSlug}
+  nav={context.nav}
+  current={context.current}
+  previous={context.previous}
+  next={context.next}
+  noindex={guide.data.noindex}
+  authorName={guide.data.author}
+  relatedItems={related}
+  tothePoint={guide.data.tothePoint}
+>
+  <Content />
+</GuideLayout>
