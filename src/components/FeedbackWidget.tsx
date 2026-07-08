@@ -14,24 +14,20 @@ export default function FeedbackWidget({ pageUrl, contactEmail }: FeedbackWidget
   const activeRating = hoverRating || rating;
 
   const trackEvent = (ratingValue: number, reasonValue: string) => {
-    if (typeof window !== 'undefined' && Array.isArray((window as any)._paq)) {
-      (window as any)._paq.push([
+    if (typeof window !== 'undefined') {
+      const matomoQueue = (window as Window & { _paq?: { push?: (event: unknown[]) => void } })._paq;
+
+      if (typeof matomoQueue?.push !== 'function') {
+        return;
+      }
+
+      matomoQueue.push([
         'trackEvent',
         'Article Rating',
-        'Star Rating',
-        pageUrl,
+        `Rating ${ratingValue} stars`,
+        reasonValue ? `${pageUrl} | ${reasonValue}` : pageUrl,
         ratingValue,
       ]);
-      if (reasonValue) {
-        (window as any)._paq.push([
-          'trackEvent',
-          'Article Rating',
-          'Rating Reason',
-          pageUrl,
-          undefined,
-          reasonValue,
-        ]);
-      }
     }
   };
 
