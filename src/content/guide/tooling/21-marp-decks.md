@@ -28,38 +28,112 @@ The format is the problem. The fix is a format that works the way your team does
 
 ## The solution: Marp
 
-Marp is a tool that turns plain Markdown files into presentation slides — PDF, PPTX, or HTML — from a single command.
+Marp is a tool that turns plain Markdown files into presentation slides — PDF, PPTX, or HTML — from a single command. Start with the basics; reach for the rest only when a slide asks for it.
 
-Here's a complete, working, branded deck:
+### The basics
+
+A deck is one Markdown file. The info block at the top (YAML frontmatter) switches Marp on and names the theme that paints it, `---` on its own line starts a new slide, and everything else is the Markdown you already write. No HTML, no special syntax:
 
 ```markdown
 ---
 marp: true
 theme: company-theme
+paginate: true
 ---
 
 # Q3 Board Update
+
 Revenue up. Churn down. AI doing the boring parts.
 
 ---
 
 ## Wins This Quarter
+
 - Signed 3 new logos
 - Cut reporting time by 80%
 - Shipped the vault rebrand
 
----
-
-## Asks
-- Budget for OCR pipeline
-- Intro to Acme's CFO
+| Metric | Last Q | This Q | Change |
+| --- | --- | --- | --- |
+| ARR | $1.2M | $1.8M | +50% |
+| Churn | 4.1% | 2.3% | -44% |
 ```
 
-That's the whole deck. The `---` between sections separates slides. The small info block at the top (YAML frontmatter — stores settings like the theme name) tells Marp to render it as a deck. Everything else is plain Markdown — headings, lists, bold text.
+Two slides — a title, then a heading with a list and a table. That covers most of what a real deck needs. You edit it like a note, commit it like code, share it as a PDF or PPTX, and the AI reads the whole thing in milliseconds.
 
-You edit it like a note, commit it like code, share it as a PDF or PPTX. The AI reads the whole thing in milliseconds.
+Here is that exact file, rendered:
 
-Need a section divider slide? A full-bleed title page? A table with brand-colored headers? Marp handles those too — the AI knows the directives and applies them automatically. You'll find a real example in the [migration toolkit](https://github.com/markdown-company/ai-native-migration-templates) at `templates/marp/example-deck.md`.
+![Slide 1 rendered from the Markdown above: a brand-blue heading and one muted line of text, with a 1 / 2 page counter in the corner](./marp-simple-1.png)
+
+*Slide 1 — a heading and a line of text. The blue colour, the muted subtitle, and the `1 / 2` counter are not in the Markdown; they come from the theme.*
+
+![Slide 2 rendered from the Markdown above: a brand-blue heading with an orange rule under it, orange bullet markers, and a table with a filled blue header row](./marp-simple-2.png)
+
+*Slide 2 — a heading, a list, and a table. Plain Markdown lays it out; the orange rule, the orange bullets, and the filled table header are the theme doing its job. One line — `theme: company-theme` — is the difference between this and Marp's default grey.*
+
+### Beyond the basics
+
+Plain Markdown plus one theme line carries most decks. The next layer is layout the Markdown grammar can't express on its own — two columns, a single accent word, a full-bleed title page. For those you drop in a few HTML class hooks. The deck below keeps the same shape as the basics but points at a *different* theme file (`pace-iq` instead of `company-theme`) and uses those hooks — one Markdown structure, a different brand:
+
+```markdown
+---
+marp: true
+theme: pace-iq
+paginate: true
+title: Pace IQ Example Trainer Demo
+---
+
+<!-- _class: title -->
+
+<div class="eyebrow">Trainer Demo</div>
+
+# The timer built for <span class="accent">racehorse training</span>
+
+Pace IQ
+
+---
+
+# The problem
+
+Stopwatches work until the session gets busy: pace changes, intervals start, and the rider has to keep the horse focused.
+
+---
+
+# The Pace IQ answer
+
+Live pace and interval timing on the rider's wrist, with sessions saved for review afterward.
+
+---
+
+<div class="grid-2">
+<div class="panel">
+<h3>During the ride</h3>
+<p>Live pace, distance, speed, and interval timing.</p>
+</div>
+<div class="panel">
+<h3>After the ride</h3>
+<p>Session history, notes, and comparisons over time.</p>
+</div>
+</div>
+
+---
+
+<div class="quote">Every second counts.</div>
+
+Pace IQ is simple on purpose: the best timer for horse training.
+```
+
+Same rules as before — `---` separates slides, headings and paragraphs are plain Markdown. The only new ingredients are the class hooks (`grid-2`, `panel`, `accent`) and the `theme: pace-iq` line. Here is what those two additions buy you, from the same file:
+
+![Slide 1 of the Pace IQ deck, rendered: an eyebrow label, a headline with one accent-coloured phrase, and the brand logo locked to the bottom corner on a black background](./marp-slide-title.png)
+
+*The eyebrow, the neon accent on "racehorse training", the locked logo, the black background — none of it is in the Markdown. One class name and one theme line pull it from the CSS.*
+
+![Slide 4 of the Pace IQ deck, rendered: two bordered panels side by side on a black background, with the page number in the corner](./marp-slide-grid.png)
+
+*The `grid-2` and `panel` hooks make the two columns; the dark surfaces, the borders, and the corner page number come from the theme.*
+
+Write the deck once, swap the theme file, and every slide re-skins — past and future. Building that file is covered in *Creating your company theme* below; a neutral starter you can copy and re-skin lives in the [migration toolkit](https://github.com/markdown-company/ai-native-migration-templates) at `templates/marp/example-deck.md`.
 
 ## Why it works
 
