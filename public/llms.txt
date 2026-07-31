@@ -1,0 +1,60 @@
+# Markdown.company
+
+> Markdown.company helps lean teams and freelancers own their data and run AI-native operations on plain text. We publish guides, templates, and consulting for migrating off SaaS silos into Markdown-based, AI-readable systems. Markdown is the native language of intelligence: when your operations live in plain text, AI can read, reason with, and automate your company without custom integrations or vendor permission.
+
+## Start here
+
+- https://markdown.company/ - Homepage. The AI-native shift in one page.
+- https://markdown.company/contact - Contact founder Charles for custom AI-system consulting (LinkedIn or email, no calendar links).
+
+## Foundation
+
+- https://markdown.company/guide/ai-native-company-manifesto - Why AI-native companies should use Markdown, plain text, and vendor-independent systems.
+
+## If You Start Fresh
+
+- https://markdown.company/guide/amperebrain-ai-native-from-day-one-case-study - A startup that builds an AI product for hardware engineers chose to run its entire company on a Markdown vault from day one. No Notion, no Jira, no migration. This is the why.
+- https://markdown.company/guide/start-ai-native-new-company - Starting clean? Build your company as Git-backed Markdown repos from day one: AI-readable, access-aware, secure, and ready for agents without a migration project.
+
+## If You Need to Migrate
+
+- https://markdown.company/guide/stepup-horse-ai-native-migration-case-study - We took a 5,548-file, 21 GB, two-product company and reorganized it into an access-aware, AI-searchable Markdown vault — without losing a single file. This is how it went.
+- https://markdown.company/guide/convince-team-ai-native-migration - Sell fewer interruptions, faster search, and cleaner handovers — not AI hype. A practical plan to get your CEO or team to approve an AI-native migration.
+- https://markdown.company/guide/ai-readable-architecture-before-migration - Before you migrate, design an AI-readable folder architecture with clear names, frontmatter, backlinks, and search-friendly Markdown files.
+
+## General Setup
+
+- https://markdown.company/guide/git-vs-google-drive-nextcloud - Google Drive syncs files. Git documents history your AI can query. Compare version control vs. cloud sync for your company's knowledge base.
+- https://markdown.company/guide/ai-agent-tools-opencode-anythingllm-hermes - Your Markdown data is ready. Now choose the right tool — three open-source AI agent harnesses compared for lean teams.
+- https://markdown.company/guide/agents-md-template-ai-agents - Give AI agents the company context, product map, and rules they need before touching your files — a practical AGENTS.md template.
+
+## Migration Steps
+
+- https://markdown.company/guide/migration-plan-template-walkthrough - Walk through each section of the migration plan template using a real business example — from business context to validation checklist.
+- https://markdown.company/guide/convert-office-to-markdown - One CLI turns your Office archive into Markdown — Word via pandoc, Excel into tables, PowerPoint into Marp — so nothing is lost in translation.
+- https://markdown.company/guide/ai-native-migration-guardrails - Don't trust the migration — prove it. A hash-based guardrail confirms every source file is accounted for, even after renaming or conversion.
+- https://markdown.company/guide/migration-14-step-process - Execute your migration in 14 steps — from first folder to final vault. Includes validation checks and guardrails for every phase.
+
+## Skills
+
+- https://markdown.company/guide/train-team-ai-native-system - A practical training plan for AI governance, safe usage, Markdown workflows, and team adoption after an AI-native migration.
+- https://markdown.company/guide/markdown-essentials-ai-native-teams - A five-minute syntax guide for writing plain-text documents that work in Obsidian, Git, Marp, Pandoc, and AI tools.
+- https://markdown.company/guide/git-essentials-for-companies - Git is not just for developers. Learn the commit cycle, message format, and how AI queries your company's file history.
+
+## Tooling
+
+- https://markdown.company/guide/markdown-to-pdf-pandoc-tex - One Markdown file, one command, one branded PDF. Pandoc + XeLaTeX replaces your word processor for every signed proposal and client letter.
+- https://markdown.company/guide/markdown-slide-decks-marp - Stop hand-formatting slides. Marp turns Markdown into version-controlled, brandable decks—one CSS theme, one export command, no PowerPoint hostage situation.
+- https://markdown.company/guide/remotion-social-posts-from-markdown - Speed up social media by automating on-brand visuals. Turn your website into a brand guide and render reusable social posts with Remotion.
+- https://markdown.company/guide/markdown-crm - HubSpot takes days to configure. A folder of Markdown files + an AI agent = a CRM you customize in minutes, own entirely, and that AI reads natively.
+
+## Articles
+
+- https://markdown.company/articles/ai-memory-myth-knowledge-management - Forget memory layers and vector databases—your AI needs direct file access and documented processes, not another abstraction.
+
+## Optional
+
+- https://github.com/markdown-company/ai-native-migration-templates - The Migration Toolkit: open-source scripts and templates for AI-native transitions (CRM kit, Pandoc/LaTeX, Marp, frontmatter schemas, conversion scripts).
+- https://markdown.company/rss.xml - RSS feed of new guides and articles.
+- https://markdown.company/guide/ - Full guide index.
+- https://markdown.company/articles/ - Full article index.

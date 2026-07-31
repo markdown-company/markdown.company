@@ -8,6 +8,11 @@ import RelatedPosts from '@/components/RelatedPosts.astro';
 import { absoluteUrl, formatDate, openGraphImagePath, siteConfig, founderName } from '@/lib/site';
 import { taxonomySlug } from '@/lib/taxonomy';
 
+interface FaqEntry {
+  question: string;
+  answer: string;
+}
+
 interface Props {
   title: string;
   description: string;
@@ -22,6 +27,7 @@ interface Props {
   noindex?: boolean;
   relatedItems?: Array<{ title: string; url: string; description: string; contentType: string }>;
   tothePoint?: boolean;
+  faq?: FaqEntry[];
 }
 
 const {
@@ -38,6 +44,7 @@ const {
   noindex = false,
   relatedItems = [],
   tothePoint = true,
+  faq,
 } = Astro.props;
 const coverSrc = coverImage?.src;
 const articleImage = coverSrc ? absoluteUrl(coverSrc) : absoluteUrl(openGraphImagePath(canonicalPath));
@@ -83,7 +90,15 @@ const breadcrumbLd = {
   authorName={authorName}
   tags={tags}
   noindex={noindex}
-  jsonLd={[articleLd, breadcrumbLd]}
+  jsonLd={[articleLd, breadcrumbLd, ...(faq ? [{
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((entry) => ({
+      '@type': 'Question',
+      name: entry.question,
+      acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+    })),
+  }] : [])]}
 >
   <div class="shell py-12 sm:py-16">
     <div class="mx-auto max-w-5xl">

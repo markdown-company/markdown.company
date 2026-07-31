@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "bun run gen:llms && astro build",
+    "gen:llms": "bun run scripts/generate-llms-txt.mjs",
     "preview": "astro preview",
     "check:links": "lychee --no-progress --base-url \"$PWD/dist\" --index-files index.html --exclude 'https://markdown\\.company' \"$PWD/dist\""
   },

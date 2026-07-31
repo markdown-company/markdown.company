@@ -10,6 +10,9 @@ author: "Charles Henri Gayot"
 noindex: false
 draft: true
 tothePoint: true
+# faq: JSON-LD only — invisible to readers, feeds AI engines. Add if the topic has clear Q&A pairs.
+#   - question: "What is vendor lock-in?"
+#     answer: "Vendor lock-in is when switching costs prevent you from leaving a platform..."
 ---
 
 <!-- Rules this template enforces:
